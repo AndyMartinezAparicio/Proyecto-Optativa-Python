@@ -1,70 +1,68 @@
-# Proyecto Final de Optativa en Python
+# 🚢 Análisis de datos del Titanic con Python
 
-## Segundo Año de Ingeniería Informática en CUJAE
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 
-### Estudiante: Andy Martínez-Aparicio González | Grupo-21 | No-41
+<p align="center">
+  <img src="images/9.JPG" alt="Entrenamiento y evaluación del modelo de Machine Learning" width="800">
+</p>
 
-### Tema General del Proyecto: Análisis de Datos
+## 📚 Descripción
 
----
+Proyecto final de la asignatura optativa de Python (segundo año de Ingeniería Informática, CUJAE). Analiza el dataset de pasajeros del Titanic para entender qué factores influyeron en la supervivencia y entrena un modelo de **Machine Learning** que la predice.
 
-Para este proyecto usaremos un dataset de pasajeros de El Titanic. Este dataset incluye diversas características de dichos pasajeros y la información de si sobrevivió o no al accidente.
+Dataset: [Titanic - Machine Learning from Disaster](https://www.kaggle.com/competitions/titanic/overview) (Kaggle), incluido en [`data/Titanic.csv`](data/Titanic.csv).
 
-El dataset está disponible en Kaggle: [Titanic - Machine Learning from Disaster](https://www.kaggle.com/competitions/titanic/overview)
+## 📊 Resultados
 
-## Descripción del dataset:
+Modelo: **árbol de decisión** (`DecisionTreeClassifier`, `min_samples_split=10`, `ccp_alpha=0.01`) evaluado sobre el conjunto de prueba:
 
-Este dataset contiene las siguientes columnas:
-- **PassengerId**: Identificador único de los pasajeros.
-- **Survived**: `1` si el pasajero sobrevivió, `0` si no.
-- **Pclass**: Clase del pasajero (`1`, `2` o `3`)
-- **Name**: Nombre completo
-- **Sex**: Género (`Male` o `Female`)
-- **Age**: Edad en años
-- **SibSp**: Número de Hermanos y Esposos abordo
-- **Parch**: Número de Padres o Hijos abordo
-- **Ticket**: Número del ticket
-- **Fare**: Precio del pasaje
-- **Cabin**: Número de cabina
-- **Embarked**: Puerto donde Embarcó(`C`, `Q`, o `S`)
+| Métrica | Valor |
+|---|---|
+| Exactitud | **88,46 %** |
+| Precisión | 79,66 % |
+| Tasa de detección (recall) | 83,93 % |
 
-El objetivo de este dataset es predecir que pasajeros podrian sobrevivir al accidente del Titanic en función de las características proporcionadas.
+## 🔎 Proceso
 
+1. **Exploración** del dataset y de la distribución de cada variable.
+2. **Visualización** con matplotlib y seaborn, incluidos gráficos de correlación entre variables.
+3. **Limpieza**: tratamiento de valores nulos, eliminación de columnas sin valor predictivo y codificación de variables categóricas con *dummies*.
+4. **Modelado**: división 85/15 en entrenamiento y prueba, entrenamiento del árbol de decisión y evaluación con exactitud, precisión y recall.
 
-## Objetivos del Proyecto
+## 🗂️ Variables del dataset
 
-El proyecto consiste en analizar el conjunto de datos del Titanic para entender qué factores influyeron en la supervivencia de los pasajeros. 
+| Columna | Significado |
+|---|---|
+| `PassengerId` | Identificador del pasajero |
+| `Survived` | `1` si sobrevivió, `0` si no |
+| `Pclass` | Clase del pasaje (`1`, `2` o `3`) |
+| `Name`, `Sex`, `Age` | Nombre, sexo y edad |
+| `SibSp` | Hermanos o cónyuges a bordo |
+| `Parch` | Padres o hijos a bordo |
+| `Ticket`, `Fare`, `Cabin` | Billete, precio y cabina |
+| `Embarked` | Puerto de embarque (`C`, `Q` o `S`) |
 
-También construir un modelo de **Machine Learning** que pueda predecir quién sobrevivió basándose en las características de cada persona.
+## 📸 Capturas del notebook
 
-Además, este proyecto nos da la oportunidad de practicar con Python y Machine Learning, aprendiendo más sobre cómo procesar datos y cómo construir modelos efectivos usando todo lo aprendido en clase
+| | |
+|---|---|
+| ![Introducción](images/1.JPG) | ![Librerías](images/2.JPG) |
+| ![Exploración de datos](images/3.JPG) | ![Gráficos](images/4.JPG) |
+| ![Correlación](images/5.JPG) | ![Limpieza de datos](images/6.JPG) |
+| ![Valores nulos](images/7.JPG) | ![Eliminación de columnas](images/8.JPG) |
 
-## Librerias utilizadas para el proyecto
+## 🚀 Ejecución
 
-- **pandas**: Manipular y analisar el Dataset
-- **numpy**: Usada para calcular los Cuartiles de la edad
-- **matplotlib**: Crear los graficos
-- **seaborn**: visualización de datos
-- **sklearn**: Construcción de modelo de aprendizaje automatico
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+jupyter notebook Proyecto_Final.ipynb
+```
 
-## Versiones donde se hizo el proyecto
-- Python 3.12.3
-- matplotlib==3.9.0
-- numpy==1.26.4
-- seaborn==0.13.2
-- scikit-learn==1.5.1
+Versiones usadas: Python 3.12.3, matplotlib 3.9.0, numpy 1.26.4, seaborn 0.13.2 y scikit-learn 1.5.1.
 
+## 👤 Autor
 
-## Capturas de pantalla del proyecto que pidio la profe
-
-<div style="display: inline-block; text-align: center;">
-    <img src="./images/1.jpg" alt="Introduccion" width="900" style="border: 1px solid white;">
-    <img src="./images/2.jpg" alt="Importar librerias" width="900" style="border: 1px solid white;">
-    <img src="./images/3.jpg" alt="Exploracion de datos" width="900" style="border: 1px solid white;">
-    <img src="./images/4.jpg" alt="Uso de graficos" width="900" style="border: 1px solid white;">
-    <img src="./images/5.jpg" alt="Graficos de coorrelacion" width="900" style="border: 1px solid white;">
-    <img src="./images/6.jpg" alt="Limpieza de datos" width="900" style="border: 1px solid white;">
-    <img src="./images/7.jpg" alt="Manejo de valores nulos" width="900" style="border: 1px solid white;">
-    <img src="./images/8.jpg" alt="Eliminación de columnas" width="900" style="border: 1px solid white;">
-    <img src="./images/9.jpg" alt="Machine learning" width="900" style="border: 1px solid white;">
-</div>>
+Andy Martínez-Aparicio González · Grupo 21 · CUJAE
